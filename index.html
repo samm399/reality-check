@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>REALITY CHECK AFRICA | Know Before You Go</title>
+
+    <meta name="description" content="Discover businesses, hospitals, hotels, restaurants and essential services across Africa with Reality Check Africa.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+    window.initRCAMap = function () {
+        console.log("Reality Check Africa map is ready!");
+    };
+</script>
+
+<script
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVDJmrB1MmtqEhuCgqItAglk4Kl_mQOiM&callback=initRCAMap&loading=async"
+    defer>
+</script>
+
+<!-- REALITY CHECK AFRICA APP SETTINGS -->
+
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#07130F">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-title" content="Reality Check Africa">
+
+<link rel="apple-touch-icon" href="./icon-512.png">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            <span class="logo-icon">R</span>
+
+            <span>
+                REALITY CHECK
+                <small>AFRICA</small>
+            </span>
+        </a>
+
+       <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#navigate">Navigate</a>
+    <a href="#about">About Us</a>
+    <a href="#business">For Businesses</a>
+    <a href="#businessDashboard" id="businessDashboardNav" hidden>
+        My Business Dashboard
+    </a>
+    <a href="#adminDashboard" id="adminDashboardNav" hidden>
+    Admin Dashboard
+</a>
+</nav>
+
+<!-- SECONDARY NAVIGATION -->
+<div class="secondary-nav">
+    <a href="#howItWorks"
+       onclick="showPage('howItWorks'); return false;"
+       title="How It Works">
+        ⓘ
+    </a>
+</div>
+
+      <div class="nav-actions" id="navActions">
+
+    <button class="login-btn" id="loginBtn" type="button">
+        Log In
+    </button>
+
+    <button class="signup-btn" id="signupBtn" type="button">
+        Sign Up ↗
+    </button>
+
+    <button class="account-icon" id="accountIcon" type="button"
+    title="My Account" hidden>
+
+    <span id="accountInitials">U</span>
+
+</button>
+
+   <div class="account-dropdown" id="accountDropdown" hidden>
+
+    <div class="account-user-info">
+        <strong id="accountEmail">Loading account...</strong>
+        <span>Signed in</span>
+    </div>
+
+    <hr>
+
+    <button type="button" id="addAccountBtn">
+        + Add Another Account
+    </button>
+
+    <button type="button" id="logoutBtn">
+        Log Out
+    </button>
+
+</div>
+
+</div>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-background"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="live-dot"></span>
+                    AFRICA'S SMARTER DISCOVERY PLATFORM
+                </div>
+
+                <h1>
+                    Know Before
+                    <span>You Go.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover places, explore businesses and get the
+                    information you need before making your next move.
+                    One platform. All of Africa.
+                </p>
+
+
+                <!-- SEARCH BOX -->
+
+<div class="search-container">
+
+    <div class="search-icon">⌕</div>
+
+   <input
+    type="text"
+    id="locationSearch"
+    placeholder="Enter your full address (e.g. Allen Avenue, Ikeja)"
+>
+
+<button type="button" id="exploreMyLocationBtn">
+    📍 Use My Current Location
+</button>
+
+    <select id="businessType">
+        <option value="restaurant">Restaurants</option>
+        <option value="hospital">Hospitals</option>
+        <option value="bank">Banks</option>
+        <option value="hotel">Hotels</option>
+        <option value="supermarket">Supermarkets</option>
+        <option value="pharmacy">Pharmacies</option>
+    </select>
+
+    <select id="countrySelect">
+        <option value="">Select Country</option>
+        <option value="Nigeria">Nigeria</option>
+        <option value="Ghana">Ghana</option>
+        <option value="South Africa">South Africa</option>
+        <option value="Kenya">Kenya</option>
+        <option value="Uganda">Uganda</option>
+        <option value="Egypt">Egypt</option>
+        <option value="Rwanda">Rwanda</option>
+        <option value="Tanzania">Tanzania</option>
+    </select>
+
+    <button id="searchButton">
+        Find Nearby ↗
+    </button>
+
+</div>
+
+<!-- REALITY CHECK AFRICA MAP -->
+
+<div class="map-container">
+
+    <div class="map-heading">
+        <div>
+            <span class="section-label">EXPLORE AFRICA</span>
+            <h3>Discover places around you</h3>
+        </div>
+
+        <span class="map-status">● LIVE MAP</span>
+    </div>
+
+    <div id="rcaMap"></div>
+
+</div>
+
+<div id="searchResults"></div>
+
+<div class="search-hint">
+    Enter your address and discover businesses near you.
+</div>
+
+<!-- QUICK CATEGORIES -->
+
+<div class="quick-categories">
+
+    <a href="#explore">🏥 Hospitals</a>
+    <a href="#explore">🏦 Banks</a>
+    <a href="#explore">🍽️ Restaurants</a>
+    <a href="#explore">🏨 Hotels</a>
+
+</div>
+            </div>
+
+
+            <!-- HERO INFORMATION CARD -->
+
+            <div class="hero-floating-card">
+
+                <div class="floating-card-top">
+                    <span class="floating-indicator"></span>
+                    SMART DISCOVERY
+                </div>
+
+                <h3>Your next destination starts here.</h3>
+
+                <p>
+                    Explore places, compare available information
+                    and make smarter decisions.
+                </p>
+
+                <div class="floating-card-bottom">
+                    <span>ACROSS AFRICA</span>
+                    <span>↗</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRUST SECTION -->
+
+        <section class="trust-section">
+
+            <div>
+                <span class="trust-number">01</span>
+                <h3>Discover</h3>
+                <p>Find businesses and essential services.</p>
+            </div>
+
+            <div>
+                <span class="trust-number">02</span>
+                <h3>Understand</h3>
+                <p>Explore available information about places.</p>
+            </div>
+
+            <div>
+                <span class="trust-number">03</span>
+                <h3>Decide</h3>
+                <p>Make more informed everyday decisions.</p>
+            </div>
+
+        </section>
+
+
+        <!-- EXPLORE SECTION -->
+
+        <section class="explore-section" id="explore">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">EXPLORE THE POSSIBILITIES</span>
+
+                    <h2>
+                        Find what you
+                        <span>need.</span>
+                    </h2>
+
+                    <p>
+                        From essential services to everyday destinations,
+                        discover places across Africa.
+                    </p>
+                </div>
+
+                <a href="#" class="view-all">
+                    Explore all categories ↗
+                </a>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="#" class="category-card">
+
+                    <div class="category-icon">🏥</div>
+
+                    <h3>Hospitals & Healthcare</h3>
+
+                    <p>Discover hospitals, clinics and healthcare facilities.</p>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <a href="#" class="category-card">
+
+                    <div class="category-icon">🏦</div>
+
+                    <h3>Banks & Finance</h3>
+
+                    <p>Find banks, ATMs and financial services.</p>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <a href="#" class="category-card">
+
+                    <div class="category-icon">🍽️</div>
+
+                    <h3>Restaurants</h3>
+
+                    <p>Discover restaurants, cafes and places to eat.</p>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <a href="#" class="category-card">
+
+                    <div class="category-icon">🏨</div>
+
+                    <h3>Hotels & Accommodation</h3>
+
+                    <p>Explore hotels, resorts and accommodation.</p>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <a href="#" class="category-card">
+
+                    <div class="category-icon">🛍️</div>
+
+                    <h3>Shopping & Markets</h3>
+
+                    <p>Find shopping centres, supermarkets and markets.</p>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+
+                <a href="#" class="category-card">
+
+                    <div class="category-icon">🚗</div>
+
+                    <h3>Transport & Travel</h3>
+
+                    <p>Discover transport services and travel destinations.</p>
+
+                    <span class="card-arrow">↗</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- NAVIGATE PAGE -->
+
+<section id="navigate" class="page-section" style="display:none;">
+
+    <div class="navigate-header">
+        <span>REALITY CHECK AFRICA MAPS</span>
+        <h1>Where do you want to go?</h1>
+        <p>Find destinations, explore routes and follow your journey.</p>
+    </div>
+
+    <div class="navigate-search">
+
+        <input
+            type="text"
+            id="navigateStart"
+            placeholder="Starting point (or use my location)"
+        >
+
+        <input
+            type="text"
+            id="navigateDestination"
+            placeholder="Where are you going?"
+        >
+
+        <button id="navigateMyLocation">
+            📍 Use My Location
+        </button>
+
+        <button id="navigateRouteButton">
+            Find Route ↗
+        </button>
+
+    </div>
+
+<!-- NAVIGATION MAP -->
+
+<div id="navigateMap"></div>
+
+
+<!-- FIND MY LOCATION SECTION -->
+
+<div class="navigate-location-helper">
+
+    <h3>Find Where You Are</h3>
+
+    <p>
+        Not sure of your current street or area?
+        Let Reality Check Africa locate you.
+    </p>
+
+    <button id="navigateFindLocationBtn">
+        📍 Use My Location
+    </button>
+
+</div>
+
+
+<!-- ROUTE INFORMATION -->
+
+<div id="navigateRouteInfo"></div>
+
+
+<!-- DETECTED ADDRESS -->
+
+<div id="navigateDetectedAddress" class="navigate-detected-address" hidden>
+
+    <span>📍 YOUR CURRENT LOCATION</span>
+
+    <h3 id="navigateStreetAddress">Finding your address...</h3>
+
+    <p id="navigateAreaAddress"></p>
+
+</div>
+
+</section>
+
+
+       <!-- ABOUT US PAGE -->
+
+<section class="about-page" id="about">
+
+    <!-- ABOUT HERO -->
+
+    <div class="about-hero">
+
+        <span class="section-label">GET TO KNOW US</span>
+
+        <h1>
+            We're building a smarter way
+            <span>to discover Africa.</span>
+        </h1>
+
+        <p>
+            REALITY CHECK AFRICA helps people discover places,
+            explore businesses and access useful information
+            before making everyday decisions.
+        </p>
+
+        <div class="about-hero-tag">
+            <span class="live-dot"></span>
+            KNOW BEFORE YOU GO.
+        </div>
+
+    </div>
+
+
+    <!-- WHO WE ARE -->
+
+    <div class="about-intro">
+
+        <div class="about-intro-heading">
+
+            <span class="section-label">WHO WE ARE</span>
+
+            <h2>
+                Information should make
+                <span>life easier.</span>
+            </h2>
+
+        </div>
+
+        <div class="about-intro-text">
+
+            <p>
+                Finding the right hospital, restaurant, hotel,
+                bank or business should not be difficult.
+            </p>
+
+            <p>
+                We created REALITY CHECK AFRICA to make discovering
+                places and understanding available information
+                easier, more accessible and more convenient.
+            </p>
+
+            <p>
+                Our platform brings place discovery, business
+                information and intelligent search together
+                in one experience.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MISSION AND VISION -->
+
+    <div class="about-pillars">
+
+        <div class="about-pillar">
+
+            <div class="pillar-number">01</div>
+
+            <span>OUR MISSION</span>
+
+            <h3>Make discovery easier.</h3>
+
+            <p>
+                To help people find places, explore businesses
+                and access useful information that supports
+                better everyday decisions.
+            </p>
+
+        </div>
+
+
+        <div class="about-pillar featured-pillar">
+
+            <div class="pillar-number">02</div>
+
+            <span>OUR VISION</span>
+
+            <h3>A more informed Africa.</h3>
+
+            <p>
+                To build a trusted discovery platform that
+                connects people with useful information and
+                businesses across Africa.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- HOW IT WORKS -->
+
+    <div class="about-how">
+
+        <div class="about-section-heading">
+
+            <span class="section-label">THE EXPERIENCE</span>
+
+            <h2>Simple discovery. <span>Smarter decisions.</span></h2>
+
+            <p>
+                We make discovering places straightforward.
+            </p>
+
+        </div>
+
+
+        <div class="about-steps">
+
+            <div class="about-step">
+                <span>01</span>
+                <div class="step-icon">⌕</div>
+                <h3>Search</h3>
+                <p>Enter a location and choose the type of place you're looking for.</p>
+            </div>
+
+            <div class="about-step">
+                <span>02</span>
+                <div class="step-icon">⌖</div>
+                <h3>Explore</h3>
+                <p>Discover available places and explore their listed information.</p>
+            </div>
+
+            <div class="about-step">
+                <span>03</span>
+                <div class="step-icon">✓</div>
+                <h3>Make Decisions</h3>
+                <p>Use the available information to make more informed choices.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CORE VALUES -->
+
+    <div class="about-values">
+
+        <div class="about-section-heading">
+
+            <span class="section-label">WHAT GUIDES US</span>
+
+            <h2>Our core <span>values.</span></h2>
+
+        </div>
+
+
+        <div class="values-grid">
+
+            <div class="value-card">
+                <div>◈</div>
+                <h3>Transparency</h3>
+                <p>Clear information about what is verified, estimated or unconfirmed.</p>
+            </div>
+
+            <div class="value-card">
+                <div>◎</div>
+                <h3>Accessibility</h3>
+                <p>Making useful discovery information easier for people to access.</p>
+            </div>
+
+            <div class="value-card">
+                <div>◇</div>
+                <h3>Innovation</h3>
+                <p>Using technology to create smarter discovery experiences.</p>
+            </div>
+
+            <div class="value-card">
+                <div>✦</div>
+                <h3>Trust</h3>
+                <p>Helping people understand the source and reliability of information.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ABOUT CLOSING -->
+
+    <div class="about-closing">
+
+        <span class="section-label">REALITY CHECK AFRICA</span>
+
+        <h2>
+            Every journey deserves
+            <span>better information.</span>
+        </h2>
+
+        <p>
+            Discover more. Understand better.
+            Know before you go.
+        </p>
+
+        <button type="button" onclick="showPage('home')">
+            Start Exploring ↗
+        </button>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS PAGE -->
+<section id="howItWorks" style="display: none;">
+
+    <div class="container">
+
+        <div class="how-header">
+            <span class="how-badge">USER GUIDE</span>
+
+            <h1>How Reality Check Africa Works</h1>
+
+            <p>
+                Everything you need to know to discover places,
+                find businesses and explore Africa with confidence.
+            </p>
+        </div>
+
+        <div class="how-steps">
+
+            <div class="how-card">
+                <span class="step-number">01</span>
+                <h3>Discover Places</h3>
+                <p>
+                    Explore different places and services across Africa,
+                    including restaurants, hospitals, banks, hotels,
+                    pharmacies and more.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <span class="step-number">02</span>
+                <h3>Find Nearby Businesses</h3>
+                <p>
+                    Enter a location, select a business category
+                    and choose a country to discover nearby places.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <span class="step-number">03</span>
+                <h3>Explore the Map</h3>
+                <p>
+                    View discovered locations on the map and
+                    explore places around your selected location.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <span class="step-number">04</span>
+                <h3>Check Business Details</h3>
+                <p>
+                    Open a business listing to view available
+                    information such as its address, phone number,
+                    website, opening hours and announcements.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <span class="step-number">05</span>
+                <h3>Navigate with Confidence</h3>
+                <p>
+                    Use the Navigate section to explore routes
+                    and find directions to your destination.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <span class="step-number">06</span>
+                <h3>Create an Account</h3>
+                <p>
+                    Sign up or log in to access account features
+                    available on Reality Check Africa.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <span class="step-number">07</span>
+                <h3>For Business Owners</h3>
+                <p>
+                    Register your business, submit its information
+                    for verification and manage your business
+                    through your Business Dashboard.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="how-footer">
+            <h2>Discover More. Move Smarter.</h2>
+            <p>
+                Reality Check Africa helps you make more informed
+                decisions about the places and businesses around you.
+            </p>
+
+            <button onclick="showPage('explore')">
+                Start Exploring ↗
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- BUSINESS SECTION -->
+
+<section class="business-section" id="business">
+
+    <div class="business-content">
+
+        <span class="section-label">THE BUSINESS NETWORK</span>
+
+        <h2>
+            Get discovered.
+            <span>Grow with confidence.</span>
+        </h2>
+
+        <p>
+            REALITY CHECK AFRICA connects businesses with people
+            searching for trusted services across Africa.
+            Create your business profile and make it easier
+            for customers to find you.
+        </p>
+
+        <div class="business-buttons">
+
+            <button type="button" class="business-primary" id="registerBusinessBtn">
+                Register Your Business ↗
+            </button>
+
+            <button type="button" class="business-secondary" id="findBusinessBtn">
+                Discover Businesses
+            </button>
+
+        </div>
+
+        <div class="business-trust">
+
+            <div>
+                <strong>01</strong>
+                <span>Create a profile</span>
+            </div>
+
+            <div>
+                <strong>02</strong>
+                <span>Get verified</span>
+            </div>
+
+            <div>
+                <strong>03</strong>
+                <span>Get discovered</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="business-decoration">
+
+        <div class="business-circle">RC</div>
+
+        <span>GROW WITH REALITY CHECK AFRICA</span>
+
+    </div>
+
+</section>
+
+<!-- BUSINESS REGISTRATION -->
+
+<section class="business-registration" id="businessRegistration" hidden>
+
+    <div class="registration-heading">
+
+        <span class="section-label">JOIN OUR BUSINESS NETWORK</span>
+
+        <h2>
+            Put your business
+            <span>on the map.</span>
+        </h2>
+
+        <p>
+            Create your company profile and help customers
+            discover your business across Africa.
+        </p>
+
+    </div>
+
+
+    <form id="businessRegistrationForm">
+
+        <div class="form-section-title">
+            <span>01</span>
+            <div>
+                <h3>Business Information</h3>
+                <p>Tell us about your company.</p>
+            </div>
+        </div>
+
+
+        <div class="business-form-grid">
+
+            <div class="business-input">
+                <label>Business Name *</label>
+                <input type="text" id="companyName"
+                placeholder="Enter your company name" required>
+            </div>
+
+
+            <div class="business-input">
+                <label>Business Category *</label>
+
+                <select id="companyCategory" required>
+                    <option value="">Select category</option>
+                    <option value="Hospital">Hospital & Healthcare</option>
+                    <option value="Bank">Banks & Finance</option>
+                    <option value="Restaurant">Restaurant & Food</option>
+                    <option value="Hotel">Hotels & Accommodation</option>
+                    <option value="Education">Education</option>
+                    <option value="Supermarket">Supermarkets</option>
+                    <option value="Pharmacy">Pharmacies</option>
+                    <option value="Transport">Transport & Travel</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Other">Other</option>
+                </select>
+
+            </div>
+
+
+            <div class="business-input">
+                <label>Country *</label>
+                <select id="companyCountry" required>
+                    <option value="">Select country</option>
+                    <option value="Nigeria">Nigeria</option>
+                    <option value="Ghana">Ghana</option>
+                    <option value="South Africa">South Africa</option>
+                    <option value="Kenya">Kenya</option>
+                    <option value="Uganda">Uganda</option>
+                    <option value="Egypt">Egypt</option>
+                    <option value="Rwanda">Rwanda</option>
+                    <option value="Tanzania">Tanzania</option>
+                </select>
+            </div>
+
+
+            <div class="business-input">
+                <label>State / Region *</label>
+                <input type="text" id="companyState"
+                placeholder="e.g. Lagos State" required>
+            </div>
+
+
+            <div class="business-input full-width">
+                <label>Business Address *</label>
+                <input type="text" id="companyAddress"
+                placeholder="Enter your complete business address" required>
+            </div>
+
+
+            <div class="business-input">
+                <label>Business Phone Number *</label>
+                <input type="tel" id="companyPhone"
+                placeholder="+234..." required>
+            </div>
+
+
+            <div class="business-input">
+                <label>Business Email *</label>
+                <input type="email" id="companyEmail"
+                placeholder="company@example.com" required>
+            </div>
+
+
+            <div class="business-input full-width">
+                <label>Company Website (Optional)</label>
+                <input type="url" id="companyWebsite"
+                placeholder="https://www.example.com">
+            </div>
+
+
+            <div class="business-input full-width">
+                <label>About Your Business *</label>
+                <textarea id="companyDescription"
+                rows="5"
+                placeholder="Tell customers what your business does..."
+                required></textarea>
+            </div>
+
+        </div>
+
+
+        <div class="form-section-title">
+
+            <span>02</span>
+
+            <div>
+                <h3>Business Branding</h3>
+                <p>Add your company logo.</p>
+            </div>
+
+        </div>
+
+
+        <div class="business-input full-width">
+
+            <label>Company Logo</label>
+
+            <input type="file" id="companyLogo"
+            accept="image/png,image/jpeg,image/webp">
+
+            <small>PNG, JPG or WEBP images are accepted.</small>
+
+        </div>
+
+
+        <div class="business-submit-area">
+
+            <button type="submit" id="submitBusinessBtn">
+                Submit Business Registration ↗
+            </button>
+
+            <p id="businessRegistrationMessage"></p>
+
+            <small>
+                Your business will undergo verification
+                before receiving a verified badge.
+            </small>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- BUSINESS OWNER DASHBOARD -->
+
+<section class="business-dashboard" id="businessDashboard" hidden>
+
+    <div class="dashboard-header">
+
+        <div>
+            <span class="section-label">BUSINESS MANAGEMENT</span>
+            <h2>My Business <span>Dashboard</span></h2>
+            <p>Manage your business presence on Reality Check Africa.</p>
+        </div>
+
+        <div class="dashboard-status">
+            <span>APPLICATION STATUS</span>
+            <strong id="businessApplicationStatus">Checking...</strong>
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD OVERVIEW -->
+
+    <div class="dashboard-overview">
+
+        <div class="dashboard-card">
+            <span>Profile Views</span>
+            <strong id="businessProfileViews">0</strong>
+            <small>Total visitors</small>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Customer Reviews</span>
+            <strong id="businessReviewCount">0</strong>
+            <small>Reviews received</small>
+        </div>
+
+        <div class="dashboard-card">
+            <span>Average Rating</span>
+            <strong id="businessAverageRating">0.0</strong>
+            <small>Customer rating</small>
+        </div>
+
+    </div>
+
+    <!-- CUSTOMER REVIEWS -->
+
+    <div class="dashboard-management">
+
+        <div class="dashboard-heading">
+            <span class="section-label">CUSTOMER FEEDBACK</span>
+            <h3>Customer Reviews</h3>
+            <p>See what customers are saying about your business.</p>
+        </div>
+
+        <button
+            type="button"
+            class="business-submit dashboard-toggle"
+            id="toggleBusinessReviewsBtn">
+            View Customer Reviews +
+        </button>
+
+        <div id="businessReviewsSection" hidden>
+
+            <div id="businessReviewsList">
+                <p>Loading customer reviews...</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BUSINESS MANAGEMENT -->
+
+    <div class="dashboard-management">
+
+        <div class="dashboard-heading">
+            <span class="section-label">MANAGE YOUR PROFILE</span>
+            <h3>Business Information</h3>
+            <p>Keep your business information accurate and updated.</p>
+        </div>
+
+<button type="button" class="business-submit dashboard-toggle"
+    id="toggleBusinessInfoBtn">
+    Edit Business Information +
+</button>
+
+<div id="businessInformationEditor" hidden>
+        <form id="businessUpdateForm">
+
+            <div class="business-form-grid">
+
+                <div class="business-input">
+                    <label>Business Name</label>
+                    <input type="text" id="updateBusinessName">
+                </div>
+
+                <div class="business-input">
+                    <label>Business Phone</label>
+                    <input type="tel" id="updateBusinessPhone">
+                </div>
+
+                <div class="business-input">
+                    <label>Business Email</label>
+                    <input type="email" id="updateBusinessEmail">
+                </div>
+
+                <div class="business-input">
+                    <label>Business Website</label>
+                    <input type="url" id="updateBusinessWebsite">
+                </div>
+
+                <div class="business-input">
+                    <label>Business Address</label>
+                    <input type="text" id="updateBusinessAddress">
+                </div>
+
+                <div class="business-input">
+                    <label>Business Category</label>
+                    <input type="text" id="updateBusinessCategory">
+                </div>
+
+            </div>
+
+            <div class="business-input">
+                <label>Business Description</label>
+                <textarea id="updateBusinessDescription" rows="5"></textarea>
+            </div>
+
+            <button type="submit" class="business-submit">
+                Save Changes
+            </button>
+
+            <p id="businessUpdateMessage"></p>
+
+        </form>
+
+    </div>
+
+    </div>
+
+
+    <!-- BUSINESS OPENING HOURS -->
+
+    <div class="dashboard-management">
+
+        <div class="dashboard-heading">
+            <span class="section-label">OPERATING SCHEDULE</span>
+            <h3>Opening Hours</h3>
+            <p>Update when customers can visit your business.</p>
+        </div>
+
+        <div id="businessOpeningHours">
+
+<button type="button" class="business-submit opening-hours-toggle"
+    id="toggleOpeningHoursBtn">
+    Manage Opening Hours +
+</button>
+
+<div id="openingHoursEditor" hidden>
+            <div class="opening-hours-list">
+
+    <div class="opening-hours-row">
+        <label>Monday</label>
+        <input type="time" id="hoursMondayOpen">
+        <span>to</span>
+        <input type="time" id="hoursMondayClose">
+        <label><input type="checkbox" id="hoursMondayClosed"> Closed</label>
+    </div>
+
+    <div class="opening-hours-row">
+        <label>Tuesday</label>
+        <input type="time" id="hoursTuesdayOpen">
+        <span>to</span>
+        <input type="time" id="hoursTuesdayClose">
+        <label><input type="checkbox" id="hoursTuesdayClosed"> Closed</label>
+    </div>
+
+    <div class="opening-hours-row">
+        <label>Wednesday</label>
+        <input type="time" id="hoursWednesdayOpen">
+        <span>to</span>
+        <input type="time" id="hoursWednesdayClose">
+        <label><input type="checkbox" id="hoursWednesdayClosed"> Closed</label>
+    </div>
+
+    <div class="opening-hours-row">
+        <label>Thursday</label>
+        <input type="time" id="hoursThursdayOpen">
+        <span>to</span>
+        <input type="time" id="hoursThursdayClose">
+        <label><input type="checkbox" id="hoursThursdayClosed"> Closed</label>
+    </div>
+
+    <div class="opening-hours-row">
+        <label>Friday</label>
+        <input type="time" id="hoursFridayOpen">
+        <span>to</span>
+        <input type="time" id="hoursFridayClose">
+        <label><input type="checkbox" id="hoursFridayClosed"> Closed</label>
+    </div>
+
+    <div class="opening-hours-row">
+        <label>Saturday</label>
+        <input type="time" id="hoursSaturdayOpen">
+        <span>to</span>
+        <input type="time" id="hoursSaturdayClose">
+        <label><input type="checkbox" id="hoursSaturdayClosed"> Closed</label>
+    </div>
+
+    <div class="opening-hours-row">
+        <label>Sunday</label>
+        <input type="time" id="hoursSundayOpen">
+        <span>to</span>
+        <input type="time" id="hoursSundayClose">
+        <label><input type="checkbox" id="hoursSundayClosed"> Closed</label>
+    </div>
+
+</div>
+
+<button type="button" class="business-submit" id="saveOpeningHoursBtn">
+    Save Opening Hours
+</button>
+
+<p id="openingHoursMessage"></p>
+</div>
+        </div>
+
+    </div>
+
+
+    <!-- BUSINESS ANNOUNCEMENTS -->
+
+    <div class="dashboard-management">
+
+        <div class="dashboard-heading">
+            <span class="section-label">KEEP CUSTOMERS INFORMED</span>
+            <h3>Business Announcements</h3>
+            <p>Share temporary closures, special offers and important updates.</p>
+        </div>
+        
+<button type="button" class="business-submit dashboard-toggle"
+    id="toggleAnnouncementsBtn">
+    Manage Announcements +
+</button>
+
+<div id="businessAnnouncementEditor" hidden>
+        <form id="businessAnnouncementForm">
+
+            <div class="business-input">
+                <label>Announcement Title</label>
+                <input type="text" id="announcementTitle"
+                    placeholder="e.g. Special Holiday Opening Hours">
+            </div>
+
+            <div class="business-input">
+                <label>Announcement Details</label>
+                <textarea id="announcementDetails" rows="4"
+                    placeholder="Tell customers what's happening..."></textarea>
+            </div>
+
+            <button type="submit" class="business-submit">
+                Publish Announcement
+            </button>
+
+          <p id="announcementMessage"></p>
+
+</form>
+
+<div id="businessAnnouncementsList">
+    <p>Loading announcements...</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- END BUSINESS OWNER DASHBOARD -->
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <div class="footer-top">
+
+                <a href="#" class="logo">
+                    <span class="logo-icon">R</span>
+
+                    <span>
+                        REALITY CHECK
+                        <small>AFRICA</small>
+                    </span>
+                </a>
+
+                <p>Know Before You Go.</p>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <span>
+                    © 2026 REALITY CHECK AFRICA. All rights reserved.
+                </span>
+
+                <span>
+                    Built for Africa. Designed for the world.
+                </span>
+
+            </div>
+
+        </footer>
+
+<!-- =====================================
+     ADMIN DASHBOARD
+===================================== -->
+
+<section class="admin-dashboard" id="adminDashboard" hidden>
+
+    <div class="admin-welcome">
+
+        <span class="section-label">ADMINISTRATION PANEL</span>
+
+        <h1>Admin <span>Dashboard.</span></h1>
+
+        <p>
+            Manage businesses, review applications
+            and monitor Reality Check Africa.
+        </p>
+
+    </div>
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="admin-stats">
+
+        <div class="admin-stat-card">
+            <span>Total Businesses</span>
+            <h2 id="totalBusinesses">0</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>Pending Applications</span>
+            <h2 id="pendingBusinesses">0</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>Verified Businesses</span>
+            <h2 id="verifiedBusinesses">0</h2>
+        </div>
+
+        <div class="admin-stat-card">
+            <span>Rejected Applications</span>
+            <h2 id="rejectedBusinesses">0</h2>
+        </div>
+
+    </div>
+
+
+    <!-- ADMIN NAVIGATION -->
+
+    <div class="admin-navigation">
+
+        <button class="admin-tab active" data-tab="adminOverview">
+            Overview
+        </button>
+
+        <button class="admin-tab" data-tab="adminApplications">
+            Applications
+        </button>
+
+        <button class="admin-tab" data-tab="adminBusinesses">
+            Businesses
+        </button>
+
+        <button class="admin-tab" data-tab="adminUsers">
+            Users
+        </button>
+
+    </div>
+
+
+    <!-- OVERVIEW -->
+
+    <div class="admin-tab-content" id="adminOverview">
+
+        <h2>Dashboard Overview</h2>
+
+        <p>Welcome to your administration centre.</p>
+
+    </div>
+
+
+    <!-- BUSINESS APPLICATIONS -->
+
+    <div class="admin-tab-content" id="adminApplications" hidden>
+
+        <h2>Business Applications</h2>
+
+        <div id="adminApplicationList">
+            <p>Business applications will appear here.</p>
+        </div>
+
+    </div>
+
+
+    <!-- MANAGE BUSINESSES -->
+
+    <div class="admin-tab-content" id="adminBusinesses" hidden>
+
+        <h2>Manage Businesses</h2>
+
+        <div id="adminBusinessList">
+            <p>Verified businesses will appear here.</p>
+        </div>
+
+    </div>
+
+
+    <!-- USERS -->
+
+    <div class="admin-tab-content" id="adminUsers" hidden>
+
+        <h2>Registered Users</h2>
+
+        <div id="adminUserList">
+            <p>Registered users will appear here.</p>
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+<!-- AUTHENTICATION MODAL -->
+<div class="auth-modal" id="authModal">
+
+    <div class="auth-box">
+
+        <button class="auth-close" id="authClose">&times;</button>
+
+        <div class="auth-heading">
+            <span>REALITY CHECK AFRICA</span>
+            <h2 id="authTitle">Welcome Back</h2>
+            <p id="authDescription">Log in to continue exploring.</p>
+        </div>
+
+        <form id="authForm">
+
+            <div class="auth-input-group" id="nameGroup" hidden>
+                <label>Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name">
+            </div>
+
+            <div class="auth-input-group">
+                <label>Email Address</label>
+                <input type="email" id="authEmail" placeholder="Enter your email" required>
+            </div>
+
+            <div class="auth-input-group">
+                <label>Password</label>
+                <input type="password" id="authPassword" placeholder="Enter your password" required>
+            </div>
+
+            <div class="forgot-password">
+    <button type="button" id="forgotPasswordBtn">
+        Forgot Password?
+    </button>
+</div>
+
+            <div class="auth-input-group" id="confirmGroup" hidden>
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm your password">
+            </div>
+
+            <button type="submit" class="auth-submit" id="authSubmit">
+                Log In
+            </button>
+
+            <p id="authMessage"></p>
+
+        </form>
+
+        <!-- FORGOT PASSWORD PANEL -->
+
+<div id="forgotPasswordPanel" hidden>
+
+    <h3>Reset Your Password</h3>
+
+    <p id="forgotPasswordDescription">
+        Enter your registered email address to receive a verification code.
+    </p>
+
+    <!-- EMAIL STAGE -->
+
+    <div id="forgotEmailStage">
+
+        <input
+            type="email"
+            id="forgotEmail"
+            placeholder="Enter your registered email"
+        >
+
+        <button type="button" id="sendVerificationCodeBtn">
+            Send Verification Email
+        </button>
+
+    </div>
+
+    <!-- VERIFICATION STAGE -->
+
+    <div id="forgotCodeStage" hidden>
+
+        <input
+            type="text"
+            id="forgotVerificationCode"
+            placeholder="Enter 6-digit code"
+            maxlength="6"
+            inputmode="numeric"
+        >
+
+        <button type="button" id="verifyCodeBtn">
+            Verify Code
+        </button>
+
+    </div>
+
+    <!-- NEW PASSWORD STAGE -->
+
+    <div id="newPasswordStage" hidden>
+
+        <input
+            type="password"
+            id="newPassword"
+            placeholder="Enter new password"
+        >
+
+        <input
+            type="password"
+            id="confirmNewPassword"
+            placeholder="Confirm new password"
+        >
+
+        <button type="button" id="resetPasswordBtn">
+            Reset Password
+        </button>
+
+    </div>
+
+    <p id="forgotPasswordMessage"></p>
+
+    <button type="button" id="backToLoginBtn">
+        ← Back to Login
+    </button>
+
+</div>
+
+        <p class="auth-switch" id="authSwitch">
+            Don't have an account?
+            <button type="button" id="switchAuth">Sign Up</button>
+        </p>
+
+    </div>
+
+</div>
+
+   <!-- FIREBASE LIBRARIES -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<!-- FIREBASE CONNECTION -->
+<script src="firebase.js"></script>
+
+<!-- MAIN JAVASCRIPT -->
+<script src="script.js"></script>
+
+
+<!-- REGISTER REALITY CHECK AFRICA APP -->
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => {
+                console.log("Reality Check Africa app is ready!");
+            })
+            .catch(error => {
+                console.error("App registration failed:", error);
+            });
+    });
+}
+</script>
+
+</body>
+</html>

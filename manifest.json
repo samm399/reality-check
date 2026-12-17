@@ -1,0 +1,19 @@
+{
+  "name": "Reality Check Africa",
+  "short_name": "Reality Check",
+  "description": "Africa's smarter discovery platform. Know Before You Go.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07130F",
+  "theme_color": "#07130F",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
